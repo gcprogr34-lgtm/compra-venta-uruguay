@@ -311,6 +311,27 @@ body{background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,"Segoe UI
 .elimdel{width:100%;background:#D64545;color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:800;cursor:pointer}
 .elimcancel{width:100%;background:none;border:none;color:var(--muted);font-size:14px;font-weight:600;padding:12px;margin-top:6px;cursor:pointer}
 
+/* ===== Barra de invitado (registro) ===== */
+.guestbar{position:fixed;left:0;right:0;bottom:58px;z-index:60;background:linear-gradient(135deg,#1C55A8,#13284A);color:#fff;display:flex;align-items:center;gap:12px;padding:11px 14px;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+.guestbar .gbtxt{flex:1;font-size:12.5px;line-height:1.3}
+.guestbar .gbtxt b{font-size:13px}
+.guestbar button{flex-shrink:0;background:#F6B40A;color:#3a2a00;border:none;border-radius:10px;padding:11px 16px;font-size:13.5px;font-weight:800;white-space:nowrap}
+.wa.locked{background:#8793a6!important}
+
+/* ===== Pantalla Descargar app ===== */
+.descargar{padding:14px 14px 90px}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.dcard .dh{font-weight:800;font-size:16px;margin-bottom:8px}
+.dcard .dh2{font-weight:800;font-size:14px;margin:12px 0 8px}
+.dcard p{font-size:13.5px;line-height:1.55;color:var(--ink);opacity:.92}
+.dcard.warn{border-color:#F0D483;background:linear-gradient(180deg,rgba(246,180,10,.09),var(--card))}
+.dcard.contact{border-color:#9ad6ab;background:linear-gradient(180deg,rgba(37,211,102,.07),var(--card))}
+.dbtn{display:block;text-align:center;background:linear-gradient(135deg,#25D366,#128C44);color:#fff;text-decoration:none;padding:15px;border-radius:12px;font-size:16px;font-weight:800;margin-top:12px}
+.dsteps{margin:4px 0 0 18px}
+.dsteps li{font-size:13.5px;line-height:1.5;margin-bottom:8px;color:var(--ink)}
+.wabtn{display:block;text-align:center;background:#128C44;color:#fff;text-decoration:none;padding:13px;border-radius:11px;font-size:15px;font-weight:800;margin-top:12px}
+.dnote{text-align:center;font-size:12px;color:var(--muted);margin-top:8px}
+
 </style>
 </head>
 <body>
@@ -475,9 +496,9 @@ body{background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,"Segoe UI
     <div class="pcard help" onclick="App.nav('ayuda')">
       <div class="helprow"><span class="pi">❓</span><div><b>¿Cómo funciona la app?</b><small>guía de uso y ventajas de ser Premium</small></div><span class="chev">›</span></div>
     </div>
-    <a class="pcard help" href="https://github.com/gcprogr34-lgtm/compra-venta-uruguay/raw/main/COMPRA_VENTA_URUGUAY.apk" style="text-decoration:none;color:inherit">
-      <div class="helprow"><span class="pi">📱</span><div><b>Descargar app para Android</b><small>si preferís tenerla instalada en el celular</small></div><span class="chev">›</span></div>
-    </a>
+    <div class="pcard help" onclick="App.nav('descargar')">
+      <div class="helprow"><span class="pi">📱</span><div><b>Descargar app para Android</b><small>instalala en tu celular (opcional)</small></div><span class="chev">›</span></div>
+    </div>
 
     <div class="pcard">
       <div class="pct">APARIENCIA</div>
@@ -578,6 +599,46 @@ body{background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,"Segoe UI
     <div class="foot">COMPRA.VENTA.URUGUAY<br><span class="dev">GC PROGR · desarrollador de la app</span></div>
   </div>
 </section>
+
+<!-- DESCARGAR APP -->
+<section id="v-descargar" class="view">
+  <header class="top sub"><button class="back" onclick="App.nav('perfil')">‹</button><b>Descargar app para Android</b></header>
+  <div class="descargar">
+    <div class="dcard">
+      <div class="dh">📱 La app en tu celular</div>
+      <p>Es la misma app que estás usando ahora, pero <b>instalada</b> en tu teléfono: entrás con un toque desde tu ícono, sin abrir el navegador.</p>
+      <a class="dbtn" href="https://github.com/gcprogr34-lgtm/compra-venta-uruguay/raw/main/COMPRA_VENTA_URUGUAY.apk">⬇️ Descargar app (Android)</a>
+      <div class="dnote">Solo para Android · Gratis</div>
+    </div>
+
+    <div class="dcard warn">
+      <div class="dh">✅ ¿Te aparece un aviso de Google? Es SEGURA</div>
+      <p>Como la app <b>no se descarga desde la Play Store</b>, Google puede mostrar un aviso tipo <i>"app dañina"</i> o <i>"no segura"</i>. <b>Es normal y la app es 100% segura</b> — Google muestra ese aviso con TODAS las apps que no vienen de su tienda, aunque no tengan nada malo.</p>
+      <div class="dh2">Cómo instalarla:</div>
+      <ol class="dsteps">
+        <li>Tocá <b>"Descargar app"</b> y esperá que baje el archivo.</li>
+        <li>Abrí el archivo <b>.apk</b> descargado.</li>
+        <li>Si aparece el aviso, tocá <b>"Más detalles"</b> y luego <b>"Instalar de todos modos"</b>.</li>
+        <li>Si pide permiso, activá <b>"Permitir de esta fuente"</b>.</li>
+        <li>Tocá <b>Instalar</b>. ¡Listo! ✅</li>
+      </ol>
+    </div>
+
+    <div class="dcard contact">
+      <div class="dh">💬 ¿Dudas con la instalación?</div>
+      <p>Escribinos sin problema, te ayudamos. Desarrollador: <b>GC PROGR</b>.</p>
+      <a class="wabtn" href="https://wa.me/59894942188?text=Hola%20GC%20PROGR%2C%20tengo%20una%20consulta%20sobre%20la%20app%20COMPRA.VENTA.URUGUAY">💬 Contactar al desarrollador</a>
+      <div class="dnote">WhatsApp: 094 942 188</div>
+    </div>
+    <div class="foot">COMPRA.VENTA.URUGUAY<br><span class="dev">GC PROGR · desarrollador de la app</span></div>
+  </div>
+</section>
+
+<!-- BARRA DE REGISTRO PARA INVITADOS -->
+<div id="guestBar" class="guestbar" style="display:none">
+  <div class="gbtxt">👀 Estás mirando como invitado<br><b>Registrate para ver más y publicar tus ventas</b></div>
+  <button onclick="App.pedirRegistro()">Registrate gratis</button>
+</div>
 
 <!-- NAV -->
 <nav id="nav">
@@ -770,7 +831,9 @@ const App = (() => {
       ${vendedorHTML}
       <div class="sec">${busco?'DETALLES':'DESCRIPCIÓN'}</div><p class="desc">${esc(a.descripcion)||'Sin descripción.'}</p>
       <button class="reportar" onclick="App.reportar('${a.id}')">⚑ Reportar este aviso</button></div>
-      ${tel?`<button class="wa" onclick="App.wsp('${tel}','${esc(a.titulo).replace(/'/g,'')}','${busco?'busco':'venta'}','${a.id}')">💬 Contactar por WhatsApp</button>`:''}`;
+      ${tel?(esInvitado()
+        ? `<button class="wa locked" onclick="App.pedirRegistro()">🔒 Registrate para contactar al vendedor</button>`
+        : `<button class="wa" onclick="App.wsp('${tel}','${esc(a.titulo).replace(/'/g,'')}','${busco?'busco':'venta'}','${a.id}')">💬 Contactar por WhatsApp</button>`):''}`;
     show('detalle'); api('cv_ver',{p_id:id}).catch(()=>{});
   }
   function volver(){ nav('explorar'); }
@@ -873,8 +936,9 @@ const App = (() => {
 
   function show(v){ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
     document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-    $('nav').style.display=(v==='auth')?'none':'flex'; window.scrollTo(0,0); }
-  function nav(v){ show(v); if(v==='explorar')loadAvisos(); else if(v==='mis')renderMis(); else if(v==='perfil')renderPerfil(); else if(v==='notis')renderNotis(); else if(v==='publicar')prepPublicar(); }
+    $('nav').style.display=(v==='auth')?'none':'flex'; updateGuestUI(); window.scrollTo(0,0); }
+  function nav(v){ if(esInvitado() && (v==='publicar'||v==='mis')){ pedirRegistro(); return; }
+    show(v); if(v==='explorar')loadAvisos(); else if(v==='mis')renderMis(); else if(v==='perfil')renderPerfil(); else if(v==='notis')renderNotis(); else if(v==='publicar')prepPublicar(); }
 
   let NOTIS=[];
   async function checkNotis(){
@@ -930,7 +994,15 @@ const App = (() => {
     finally{ b.textContent=old; b.disabled=false; }
   }
   function mirar(){ nav('explorar'); }
-  function logout(){ try{localStorage.removeItem('cvu_sesion');localStorage.removeItem('cvu_perfil');}catch(e){} authTab('in'); show('auth'); }
+  function esInvitado(){ return !sesion(); }
+  function pedirRegistro(){ authTab('reg'); show('auth'); updateGuestUI(); setTimeout(()=>toast('📝 Registrate gratis para acceder a todo'),200); }
+  function updateGuestUI(){
+    const guest=esInvitado();
+    const oculta=$('v-auth').classList.contains('on')||$('v-detalle').classList.contains('on')||$('v-descargar').classList.contains('on');
+    const gb=$('guestBar'); if(gb) gb.style.display=(guest && !oculta)?'flex':'none';
+    const q=$('q'); if(q){ q.readOnly=guest; q.placeholder=guest?'🔒 Registrate para buscar':'¿Qué estás buscando?'; q.onclick=guest?function(){pedirRegistro();}:null; }
+  }
+  function logout(){ try{localStorage.removeItem('cvu_sesion');localStorage.removeItem('cvu_perfil');}catch(e){} authTab('in'); mirar(); }
   function abrirEliminar(){ if($('elimPass'))$('elimPass').value=''; if($('elimOv'))$('elimOv').classList.add('on'); }
   function cerrarEliminar(){ if($('elimOv'))$('elimOv').classList.remove('on'); }
   async function confirmarEliminar(){
@@ -947,10 +1019,10 @@ const App = (() => {
   function cerrarPrem(){ $('premModal').classList.remove('on'); }
 
   function splash(){ $('spFlag').innerHTML=flagSVG(); const sp=$('splash');
-    setTimeout(()=>{ sp.classList.add('out'); setTimeout(()=>{ sp.style.display='none'; applyPlayMode(); if(sesion())entrar(); else show('auth'); },480); },2500); }
+    setTimeout(()=>{ sp.classList.add('out'); setTimeout(()=>{ sp.style.display='none'; applyPlayMode(); if(sesion())entrar(); else mirar(); },480); },2500); }
 
   function cat(n){ filtroCat=n; renderCats(); loadAvisos(); }
-  function buscar(){ busca=$('q').value; clearTimeout(buscaT); buscaT=setTimeout(loadAvisos,450); }
+  function buscar(){ if(esInvitado()){ pedirRegistro(); return; } busca=$('q').value; clearTimeout(buscaT); buscaT=setTimeout(loadAvisos,450); }
   function pickDepto(){ $('sheetTitle').textContent='Elegí departamento';
     $('sheetList').innerHTML=DEPTOS.map(d=>`<button class="${d===filtroDepto?'sel':''}" onclick="App.setDepto('${d.replace(/'/g,"\\'")}')">${d==='Todo el país'?'🇺🇾 ':'📍 '}${d}</button>`).join('');
     $('sheet').classList.add('on'); }
@@ -969,7 +1041,7 @@ const App = (() => {
   if($('avisoFoto')) $('avisoFoto').addEventListener('change', e=>{ const f=e.target.files&&e.target.files[0]; if(f) procesarFotoAviso(f); e.target.value=''; });
   api('cv_info',{}).then(i=>{ if(i&&i.wsp) WSP=i.wsp; }).catch(()=>{});
   splash();
-  return { nav, cat, buscar, ver, volver, pickDepto, setDepto, closeSheet, moneda, demoFoto, publicar, toast, setColor, toggleDark, guardarPerfil, authTab, ingresar, crearCuenta, mirar, logout, wsp, reportar, mEstado, mRenovar, mBorrar, contactoPremium, cerrarPrem, subirFoto, verNoti, agregarFoto, quitarFoto, setTipo, mDestacar, mSubir, abrirEliminar, cerrarEliminar, confirmarEliminar };
+  return { nav, cat, buscar, ver, volver, pickDepto, setDepto, closeSheet, moneda, demoFoto, publicar, toast, setColor, toggleDark, guardarPerfil, authTab, ingresar, crearCuenta, mirar, logout, wsp, reportar, mEstado, mRenovar, mBorrar, contactoPremium, cerrarPrem, subirFoto, verNoti, agregarFoto, quitarFoto, setTipo, mDestacar, mSubir, abrirEliminar, cerrarEliminar, confirmarEliminar, pedirRegistro, esInvitado };
 })();
 
 </script>
