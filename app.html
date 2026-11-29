@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="azul" data-dark="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2A6FBF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="COMPRA.VENTA.URUGUAY">
+<meta name="theme-color" content="#1C55A8">
+<title>COMPRA.VENTA.URUGUAY</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cvu_theme')||'{}');var h=document.documentElement;h.setAttribute('data-theme',t.color||'azul');h.setAttribute('data-dark',t.dark?'1':'0');}catch(e){}</script>
+<style>
+:root{
+  --primary:#2F82DC;--primary-d:#1F63B4;
+  --bg:#EEF1F6;--card:#fff;--ink:#19222E;--muted:#717C8C;--line:#E3E8F0;--chip:#F1F4F9;
+  --sun:#F6B40A;--green:#25D366;--red:#E5484D;--shadow:rgba(20,30,50,.07);
+}
+[data-theme="verde"]{--primary:#1F9D6B;--primary-d:#157A52}
+[data-theme="violeta"]{--primary:#7A5AF0;--primary-d:#5B3FD0}
+[data-dark="1"]{--bg:#0E131A;--card:#182230;--ink:#E8EEF7;--muted:#8A97A8;--line:#263243;--chip:#1E2838;--shadow:rgba(0,0,0,.45)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,"Segoe UI",Roboto,system-ui,sans-serif;padding-bottom:calc(64px + env(safe-area-inset-bottom));transition:background .2s}
+#demo{background:#13203a;color:#ffd27a;text-align:center;font-size:11px;font-weight:700;letter-spacing:.5px;padding:4px}
+.muted{color:var(--muted)}
+.view{display:none}.view.on{display:block;animation:fade .2s}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+
+.top{position:sticky;top:0;z-index:10;background:linear-gradient(120deg,var(--primary),var(--primary-d));color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px var(--shadow)}
+.top.sub{padding-top:calc(12px + env(safe-area-inset-top))}
+.brand{font-weight:800;font-size:16px;letter-spacing:.2px;display:flex;align-items:center}
+.brand .dot{color:var(--sun);font-weight:900}.brand .by{color:#CFE6FF}
+.topbtns{margin-left:auto;display:flex;gap:6px}
+.topbtns button{position:relative;background:rgba(255,255,255,.18);border:0;color:#fff;width:34px;height:34px;border-radius:10px;font-size:17px}
+#notisDot{position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--sun);border-radius:50%;display:block}
+.back{background:rgba(255,255,255,.18);border:0;color:#fff;width:32px;height:32px;border-radius:9px;font-size:22px;line-height:1;margin-right:4px}
+
+.searchbar{display:flex;align-items:center;gap:8px;background:var(--card);margin:12px;padding:11px 14px;border-radius:12px;box-shadow:0 2px 8px var(--shadow)}
+.searchbar .ico{opacity:.5}
+.searchbar input{flex:1;border:0;outline:none;font-size:15px;background:none;color:var(--ink)}
+.depto{display:flex;align-items:center;gap:7px;margin:0 12px 10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:14px;color:var(--ink);width:calc(100% - 24px)}
+.depto b{font-weight:700}.depto .chev{margin-left:auto;color:var(--muted)}
+
+.cats{display:flex;gap:8px;overflow-x:auto;padding:0 12px 12px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:5px;width:66px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-size:10.5px;font-weight:600;color:var(--ink)}
+.cat .e{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.cat.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+
+.listhead{display:flex;justify-content:space-between;align-items:baseline;padding:2px 16px 8px;font-weight:700;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+.ad{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 2px 8px var(--shadow);position:relative}
+.ad .thumb{height:118px;display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff;position:relative}
+.ad .destac{position:absolute;top:7px;left:7px;background:var(--sun);color:#3a2a00;font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:6px}
+.ad .b{padding:8px 10px 11px}
+.ad .pr{font-weight:800;font-size:16px;color:var(--ink)}
+.ad .ti{font-size:12.5px;line-height:1.3;margin:3px 0 5px;height:33px;overflow:hidden;color:var(--ink);opacity:.92}
+.ad .lo{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:3px}
+.foot{text-align:center;color:var(--muted);font-size:11px;padding:18px 0 6px}
+
+#detBody{padding-bottom:30px}
+.hero{height:230px;display:flex;align-items:center;justify-content:center;font-size:76px;color:#fff;position:relative}
+.hero .dots{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:5px;justify-content:center}
+.hero .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}
+.hero .dots i.on{background:#fff}
+.det{padding:14px 16px}
+.det .pr{font-weight:800;font-size:26px}
+.det h1{font-size:18px;margin:4px 0 8px;line-height:1.3}
+.det .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.det .tag{background:var(--chip);border-radius:8px;padding:5px 10px;font-size:12px;color:var(--ink);font-weight:600}
+.det .sec{font-weight:700;font-size:13px;margin:14px 0 5px;color:var(--muted)}
+.det p.desc{font-size:14px;line-height:1.55;color:var(--ink);opacity:.92;white-space:pre-wrap}
+.wa{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));background:var(--green);color:#fff;border:0;border-radius:13px;padding:15px;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 6px 18px rgba(37,211,102,.4);z-index:8}
+.reportar{display:block;width:100%;text-align:center;color:var(--muted);font-size:12px;background:none;border:0;padding:14px;margin-top:6px}
+
+.form{padding:14px 16px 20px}
+.form label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:14px 0 5px}
+.form label .lim{font-weight:600;color:var(--primary)}
+.form input,.form select,.form textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px;color:var(--ink);font-family:inherit}
+.form textarea{resize:vertical}
+.two{display:flex;gap:10px}.two>div{flex:1}
+.fotos{display:flex;gap:10px}
+.foto{width:84px;height:84px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:24px}
+.foto.add{border:2px dashed var(--primary);color:var(--primary);font-weight:700}
+.foto.add small{font-size:10px;font-weight:700}
+.foto.ph{color:#fff;font-size:26px}
+.precio{display:flex;gap:10px;align-items:stretch}
+.moneda{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-shrink:0}
+.mon{background:var(--card);border:0;padding:0 12px;font-weight:700;font-size:13px;color:var(--muted)}
+.mon.on{background:var(--primary);color:#fff}
+.precio input{flex:1}
+.pub{width:100%;margin-top:20px;background:var(--primary);color:#fff;border:0;border-radius:12px;padding:15px;font-weight:800;font-size:15px;box-shadow:0 5px 16px var(--shadow)}
+.note{text-align:center;color:var(--muted);font-size:11.5px;margin-top:12px}
+
+#misBody{padding:14px 12px}
+.mis{display:flex;gap:11px;background:var(--card);border-radius:13px;padding:10px;margin-bottom:10px;box-shadow:0 2px 8px var(--shadow)}
+.mis .mt{width:76px;height:76px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff}
+.mis .mb{flex:1;min-width:0}
+.mis .mpr{font-weight:800;font-size:15px}
+.mis .mti{font-size:12.5px;color:var(--ink);opacity:.9;margin:1px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mis .mst{font-size:10.5px;font-weight:700;border-radius:5px;padding:2px 7px;display:inline-block}
+.st-activo{background:#e3f6ec;color:#12925b}.st-pausado{background:#fdecec;color:#c0392b}.st-vendido{background:#eef0f4;color:#5a6472}
+.mis .macts{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.mis .macts button{background:var(--chip);border:0;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:600;color:var(--ink)}
+
+/* notificaciones */
+#notisBody{padding:12px}
+.noti{display:flex;gap:11px;background:var(--card);border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 2px 8px var(--shadow)}
+.noti .nic{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff}
+.noti .nt{font-size:13.5px;font-weight:600}
+.noti .nd{font-size:12px;color:var(--muted);margin-top:2px}
+.notibanner{background:var(--chip);border-radius:10px;padding:11px 13px;font-size:12.5px;color:var(--muted);text-align:center;margin-bottom:12px}
+
+/* perfil */
+.prof{padding:14px 16px 20px}
+.avwrap{text-align:center;margin-bottom:8px}
+.avatar{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-d));color:#fff;font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.avname{font-size:18px;font-weight:700}
+.avplan{font-size:12px;color:var(--primary);font-weight:700;margin-top:2px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.pct{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.4px;margin-bottom:6px}
+.pct .free{color:var(--green)}
+.pcard label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:11px 0 5px}
+.pcard input,.pcard select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px;font-size:15px;color:var(--ink)}
+.plan{list-style:none}
+.plan li{display:flex;gap:11px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.plan li:last-child{border-bottom:0}
+.plan .pi{width:38px;height:38px;border-radius:10px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.plan b{font-size:13.5px;display:block}
+.plan small{font-size:11.5px;color:var(--muted)}
+.prem{width:100%;margin-top:12px;background:linear-gradient(135deg,#F6B40A,#E09500);color:#3a2a00;border:0;border-radius:11px;padding:13px;font-weight:800;font-size:14px}
+.arow{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+.arow.col{flex-direction:column;align-items:flex-start;gap:10px}
+.arow b{font-size:14px}.arow small{font-size:11.5px;color:var(--muted);display:block}
+.switch{position:relative;width:48px;height:28px;flex-shrink:0}
+.switch input{display:none}
+.switch .sl{position:absolute;inset:0;background:var(--line);border-radius:14px;transition:.2s;cursor:pointer}
+.switch .sl:before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.switch input:checked+.sl{background:var(--primary)}
+.switch input:checked+.sl:before{transform:translateX(20px)}
+.sws{display:flex;gap:14px}
+.sw{width:42px;height:42px;border-radius:50%;border:3px solid transparent;position:relative}
+.sw.on{border-color:var(--ink)}
+.sw.on:after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+
+#nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:12}
+#nav button{flex:1;background:none;border:0;padding:8px 0 7px;font-size:10.5px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px}
+#nav button span{font-size:19px}
+#nav button.on{color:var(--primary)}
+#nav .pubicon{background:var(--primary);color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin-top:-14px;box-shadow:0 4px 12px var(--shadow)}
+#nav button.on .pubicon{background:var(--primary-d)}
+
+.sheet{position:fixed;inset:0;background:rgba(10,15,25,.5);display:none;align-items:flex-end;z-index:30}
+.sheet.on{display:flex}
+.sheet-in{background:var(--card);width:100%;border-radius:18px 18px 0 0;max-height:72vh;display:flex;flex-direction:column}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink)}
+.sheet-h button{background:none;border:0;font-size:18px;color:var(--muted)}
+.sheet-list{overflow-y:auto;padding:6px 0 14px}
+.sheet-list button{display:block;width:100%;text-align:left;background:none;border:0;padding:13px 18px;font-size:15px;color:var(--ink);border-bottom:1px solid var(--line)}
+.sheet-list button.sel{color:var(--primary);font-weight:700}
+
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#19222E;color:#fff;padding:11px 16px;border-radius:10px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:40;max-width:88%;text-align:center}
+#toast.show{opacity:1}
+
+/* --- SPLASH --- */
+#splash{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#5AA7EC 0%,#2E6FBF 55%,#1C4E96 100%);display:flex;align-items:center;justify-content:center;color:#fff}
+#splash.out{animation:sp-fade .5s forwards}
+@keyframes sp-fade{to{opacity:0;visibility:hidden}}
+.sp-in{text-align:center;padding:24px}
+.sp-logo{animation:sp-pop .7s cubic-bezier(.2,.8,.3,1.2) both;filter:drop-shadow(0 10px 24px rgba(0,0,0,.3))}
+.sp-flag{width:132px;margin:18px auto 0;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:sp-flag .7s .45s both, sp-wave 2.6s 1.1s ease-in-out infinite}
+.sp-flag svg{display:block;width:100%}
+.sp-title{font-size:25px;font-weight:800;line-height:1.1;margin-top:20px;letter-spacing:.5px;animation:sp-up .6s .95s both}
+.sp-title span{color:#FFD86B}
+.sp-sub{font-size:13px;color:#DCEBFB;margin-top:8px;animation:sp-up .6s 1.2s both}
+.sp-bar{width:120px;height:4px;background:rgba(255,255,255,.25);border-radius:3px;margin:22px auto 0;overflow:hidden;animation:sp-up .6s 1.3s both}
+.sp-bar i{display:block;height:100%;width:0;background:#FFD86B;border-radius:3px;animation:sp-load 1.5s 1.1s forwards}
+@keyframes sp-pop{0%{opacity:0;transform:scale(.4)}60%{transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
+@keyframes sp-flag{from{opacity:0;transform:scale(.7) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes sp-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sp-wave{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes sp-load{to{width:100%}}
+
+/* --- AUTH --- */
+#v-auth .auth{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:30px 22px calc(40px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto}
+.auth-logo{text-align:center;margin-bottom:22px}
+.auth-name{font-weight:800;font-size:17px;margin-top:8px;color:var(--ink)}
+.auth-name span{color:var(--sun)}
+.auth-tabs{display:flex;background:var(--chip);border-radius:11px;padding:4px;margin-bottom:18px}
+.auth-tabs button{flex:1;background:none;border:0;padding:10px;font-weight:700;font-size:14px;color:var(--muted);border-radius:8px}
+.auth-tabs button.on{background:var(--card);color:var(--primary);box-shadow:0 1px 4px var(--shadow)}
+.auth-pane label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:12px 0 5px}
+.auth-pane input,.auth-pane select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px;color:var(--ink)}
+.auth-btn{width:100%;margin-top:20px;background:var(--primary);color:#fff;border:0;border-radius:11px;padding:14px;font-weight:800;font-size:15px;box-shadow:0 6px 16px var(--shadow)}
+.auth-link{text-align:center;color:var(--primary);font-size:13px;margin-top:14px}
+.auth-skip{text-align:center;color:var(--muted);font-size:13.5px;font-weight:600;margin-top:26px;padding:10px}
+.logout{width:100%;margin-top:14px;background:none;border:1px solid var(--line);color:var(--red);border-radius:11px;padding:12px;font-weight:700;font-size:13px}
+
+/* --- conectado: carga / vacío / sin conexión --- */
+.loading{grid-column:1/3;text-align:center;color:var(--muted);padding:40px 10px;font-size:14px}
+.empty{grid-column:1/3;text-align:center;color:var(--muted);padding:40px 16px;font-size:14px;line-height:1.6}
+.offbar{background:#fff4d6;color:#8a6a1a;text-align:center;font-size:12px;font-weight:600;padding:8px 12px;margin:0 12px 10px;border-radius:9px;border:1px solid #f0d890}
+[data-dark="1"] .offbar{background:#3a3214;color:#f0d890;border-color:#5a4e20}
+#misBody .loading,#misBody .empty{grid-column:auto}
+
+/* --- premium / verificado --- */
+.verif{position:absolute;top:7px;right:7px;background:rgba(255,196,61,.95);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.tag.verifx{background:rgba(255,196,61,.16);color:#b8860b;font-weight:700}
+[data-dark="1"] .tag.verifx{color:#FFC43D}
+.gold2{color:#E09500}
+[data-dark="1"] .gold2{color:#FFC43D}
+.avplan.prem{color:#E09500;font-weight:800}
+[data-dark="1"] .avplan.prem{color:#FFC43D}
+.planinfo{font-size:12px;color:var(--muted);margin:2px 0 4px}
+.premmodal{position:fixed;inset:0;background:rgba(10,15,25,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+.premmodal.on{display:flex}
+.pm-in{background:var(--card);border-radius:18px;max-width:360px;width:100%;padding:24px 20px;text-align:center}
+.pm-ico{font-size:44px}
+.pm-t{font-size:19px;font-weight:800;margin-top:6px}
+.pm-s{font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:8px}
+.pm-wa{width:100%;margin-top:18px;background:var(--green);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:800;font-size:15px}
+.pm-no{width:100%;margin-top:10px;background:none;border:0;color:var(--muted);padding:10px;font-size:13px}
+
+/* --- foto de perfil --- */
+.avphoto{position:relative;width:84px;margin:0 auto 10px;cursor:pointer}
+.avatar.hasimg{background-size:cover!important;background-position:center;color:transparent}
+.avcam{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid var(--bg)}
+#avBtn.hasimg{background-size:cover!important;background-position:center;font-size:0}
+.noti{cursor:pointer}
+
+/* --- fotos del aviso --- */
+.foto.added{background-size:cover!important;background-position:center;position:relative}
+.foto .rm{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;line-height:1}
+.herogal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.herogal::-webkit-scrollbar{display:none}
+.hslide{flex:0 0 100%;height:250px;background-size:cover;background-position:center;scroll-snap-align:center}
+.hcount{text-align:center;font-size:12px;color:var(--muted);padding:6px 0 0}
+
+/* ===== Tipo Vendo/Busco (publicar) ===== */
+.tipotog{display:flex;gap:8px;margin-bottom:6px}
+.tipotog button{flex:1;background:var(--chip);border:1px solid var(--line);border-radius:11px;padding:12px;font-size:14px;font-weight:800;color:var(--muted)}
+.tipotog button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.form label .lim,.lim{font-weight:600;color:var(--muted);font-size:11.5px}
+
+/* ===== Insignia Busco en tarjetas/detalle ===== */
+.ad .destac.busco{background:#c47d16;color:#fff}
+.ad .buscotag{display:inline-block;background:rgba(240,169,63,.16);color:#c47d16;font-weight:800;font-size:12.5px;padding:3px 8px;border-radius:7px}
+[data-dark="1"] .ad .buscotag{color:#F6B40A}
+.det .buscobig{display:inline-block;background:rgba(240,169,63,.16);color:#c47d16;font-weight:800;font-size:15px;padding:7px 12px;border-radius:10px;margin-bottom:4px}
+[data-dark="1"] .det .buscobig{color:#F6B40A}
+
+/* ===== Card de ayuda en perfil ===== */
+.pcard.help{cursor:pointer}
+.helprow{display:flex;gap:11px;align-items:center}
+.helprow .pi{width:38px;height:38px;border-radius:10px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.helprow b{font-size:14px;display:block}
+.helprow small{font-size:11.5px;color:var(--muted)}
+.helprow .chev{margin-left:auto;color:var(--muted);font-size:22px;font-weight:700}
+
+/* ===== Vista Ayuda ===== */
+.ayuda{padding:14px 14px 90px}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px}
+.acard .ah{font-weight:800;font-size:15px;margin-bottom:8px}
+.acard p{font-size:13.5px;line-height:1.55;color:var(--ink);opacity:.92}
+.acard b{font-weight:800}
+.acard .pasos{margin:4px 0 0 18px;padding:0}
+.acard .pasos li{font-size:13.5px;line-height:1.5;margin-bottom:7px}
+.acard.gold{border-color:var(--sun);background:linear-gradient(180deg,rgba(246,180,10,.08),var(--card))}
+.ventajas{list-style:none;margin:6px 0 2px;padding:0}
+.ventajas li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45}
+.ventajas li:last-child{border-bottom:0}
+.ventajas li span{width:30px;flex-shrink:0;font-size:18px;text-align:center}
+
+/* ===== Pie con desarrollador ===== */
+.foot .dev{font-size:10.5px;color:var(--muted);opacity:.85;display:inline-block;margin-top:2px}
+
+/* ===== Mis avisos: estadísticas y botones Premium ===== */
+.mis .mstats{font-size:11.5px;color:var(--muted);margin-top:4px}
+.mis .mstats b{color:var(--ink)}
+.mis .mt{position:relative}
+.mis .misdestac{position:absolute;top:4px;left:4px;background:var(--sun);color:#3a2a00;font-size:11px;font-weight:800;width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.mis .macts button.gold{background:linear-gradient(135deg,#F6B40A,#E09500);color:#3a2a00;font-weight:800}
+
+/* ===== Vendedor en el detalle del aviso ===== */
+.vendedor{display:flex;align-items:center;gap:12px;background:var(--chip);border-radius:14px;padding:11px 13px;margin:14px 0 4px}
+.vendedor .vfoto{width:46px;height:46px;border-radius:50%;flex-shrink:0;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+.vendedor .vinfo{min-width:0}
+.vendedor .vinfo small{display:block;font-size:11.5px;color:var(--muted)}
+.vendedor .vinfo b{font-size:16px;font-weight:800;color:var(--ink)}
+.vendedor .vverif{font-size:12.5px;font-weight:700;color:#C47D16;margin-left:4px;white-space:nowrap}
+[data-dark="1"] .vendedor .vverif{color:#F6B40A}
+
+/* ===== Precio Premium ===== */
+.precioprem{background:#fff;border:2px solid var(--sun);border-radius:14px;padding:14px;text-align:center;margin:6px 0 14px}
+[data-dark="1"] .precioprem{background:rgba(255,255,255,.04)}
+.precioprem .pp-monto{font-size:32px;font-weight:900;color:#C47D16}
+[data-dark="1"] .precioprem .pp-monto{color:#F6B40A}
+.precioprem .pp-monto span{font-size:16px;font-weight:700;color:var(--muted)}
+.precioprem .pp-extra{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* ===== Eliminar cuenta ===== */
+.delacc{display:block;width:calc(100% - 32px);margin:10px auto 0;background:none;border:none;color:#D64545;font-size:13.5px;font-weight:700;padding:10px;cursor:pointer}
+.elimov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;display:none;align-items:center;justify-content:center;padding:24px}
+.elimov.on{display:flex}
+.elimbox{background:var(--card);border-radius:18px;padding:22px;max-width:360px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.elimh{font-size:18px;font-weight:800;color:#D64545;margin-bottom:10px}
+.elimtxt{font-size:13.5px;line-height:1.5;color:var(--ink);margin-bottom:16px}
+.eliml{font-size:12.5px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
+.elimbox input{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--chip);color:var(--ink);font-size:15px;margin-bottom:14px}
+.elimdel{width:100%;background:#D64545;color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:800;cursor:pointer}
+.elimcancel{width:100%;background:none;border:none;color:var(--muted);font-size:14px;font-weight:600;padding:12px;margin-top:6px;cursor:pointer}
+
+</style>
+</head>
+<body>
+
+<!-- SPLASH / ANIMACIÓN DE APERTURA -->
+<div id="splash">
+  <div class="sp-in">
+    <div class="sp-logo">
+      <svg viewBox="0 0 120 120" width="100" height="100" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A9BED"/><stop offset="1" stop-color="#1C55A8"/></linearGradient></defs>
+        <rect x="2" y="2" width="116" height="116" rx="27" fill="url(#lg)"/>
+        <path d="M46 44 a14 14 0 0 1 28 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <rect x="35" y="50" width="50" height="44" rx="8" fill="#fff"/>
+        <text x="60" y="80" text-anchor="middle" font-family="Arial" font-weight="800" font-size="24" fill="#1C55A8">UY</text>
+      </svg>
+    </div>
+    <div class="sp-flag" id="spFlag"></div>
+    <div class="sp-title">COMPRA Y VENTA<br><span>URUGUAY</span></div>
+    <div class="sp-sub">Comprá y vendé en todo el país</div>
+    <div class="sp-bar"><i></i></div>
+  </div>
+</div>
+
+<!-- CREAR CUENTA / INGRESAR -->
+<section id="v-auth" class="view">
+  <div class="auth">
+    <div class="auth-logo">
+      <svg viewBox="0 0 120 120" width="70" height="70" aria-hidden="true">
+        <defs><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A9BED"/><stop offset="1" stop-color="#1C55A8"/></linearGradient></defs>
+        <rect x="2" y="2" width="116" height="116" rx="27" fill="url(#lg2)"/>
+        <path d="M46 44 a14 14 0 0 1 28 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <rect x="35" y="50" width="50" height="44" rx="8" fill="#fff"/>
+        <text x="60" y="80" text-anchor="middle" font-family="Arial" font-weight="800" font-size="24" fill="#1C55A8">UY</text>
+      </svg>
+      <div class="auth-name">COMPRA<span>.</span>VENTA<span>.</span>URUGUAY</div>
+    </div>
+    <div class="auth-tabs"><button id="tabIn" class="on" onclick="App.authTab('in')">Ingresar</button><button id="tabReg" onclick="App.authTab('reg')">Crear cuenta</button></div>
+
+    <div id="paneIn" class="auth-pane">
+      <label>Número de teléfono</label><input id="inTel" type="tel" inputmode="numeric" placeholder="09X XXX XXX">
+      <label>Contraseña</label><input id="inPass" type="password" placeholder="Tu contraseña">
+      <button class="auth-btn" onclick="App.ingresar()">INGRESAR</button>
+      <div class="auth-link" onclick="App.toast('Demo: te escribirías al soporte para recuperar la contraseña.')">¿Olvidaste tu contraseña?</div>
+    </div>
+
+    <div id="paneReg" class="auth-pane" style="display:none">
+      <div class="two"><div><label>Nombre</label><input id="rNom" placeholder="Nombre"></div><div><label>Apellido</label><input id="rApe" placeholder="Apellido"></div></div>
+      <label>Número de teléfono</label><input id="rTel" type="tel" inputmode="numeric" placeholder="09X XXX XXX">
+      <label>Localidad</label><div class="two"><div><select id="rDepto"></select></div><div><input id="rCiu" placeholder="Ciudad / barrio"></div></div>
+      <label>Contraseña</label><input id="rPass" type="password" placeholder="Creá una contraseña">
+      <button class="auth-btn" onclick="App.crearCuenta()">CREAR CUENTA</button>
+    </div>
+
+    <div class="auth-skip" onclick="App.mirar()">Mirar avisos sin cuenta ›</div>
+  </div>
+</section>
+
+
+<!-- EXPLORAR -->
+<section id="v-explorar" class="view on">
+  <header class="top">
+    <div class="brand"><span class="bl">COMPRA</span><span class="dot">.</span><span class="bl">VENTA</span><span class="dot">.</span><span class="by">URUGUAY</span></div>
+    <div class="topbtns">
+      <button onclick="App.nav('notis')">🔔<i id="notisDot"></i></button>
+      <button id="avBtn" onclick="App.nav('perfil')">👤</button>
+    </div>
+  </header>
+  <div class="searchbar"><span class="ico">🔎</span><input id="q" placeholder="¿Qué estás buscando?" oninput="App.buscar()"></div>
+  <button id="deptoSel" class="depto" onclick="App.pickDepto()"><span>📍</span><b id="deptoTxt">Todo el país</b><span class="chev">▾</span></button>
+  <div id="offbar" class="offbar" style="display:none">⚠️ Sin conexión · mostrando lo último que viste</div>
+  <div id="cats" class="cats"></div>
+  <div class="listhead"><span id="listTitle">Avisos recientes</span><span id="listCount" class="muted"></span></div>
+  <div id="lista" class="grid"></div>
+  <div class="foot">COMPRA.VENTA.URUGUAY<br><span class="dev">GC PROGR · desarrollador de la app</span></div>
+</section>
+
+<!-- DETALLE -->
+<section id="v-detalle" class="view">
+  <header class="top sub"><button class="back" onclick="App.volver()">‹</button><b>Detalle del aviso</b></header>
+  <div id="detBody"></div>
+</section>
+
+<!-- PUBLICAR -->
+<section id="v-publicar" class="view">
+  <header class="top sub"><b>Publicar un aviso</b></header>
+  <div class="form">
+    <div class="tipotog">
+      <button id="tipoVenta" class="on" onclick="App.setTipo('venta')">🏷️ Vendo algo</button>
+      <button id="tipoBusco" onclick="App.setTipo('busco')">🔎 Busco algo</button>
+    </div>
+    <div id="grpFotos">
+      <label>Fotos <span class="lim" id="fotosLim">(hasta 2 en el plan gratis)</span></label>
+      <div class="fotos" id="fotosCont"></div>
+      <input type="file" accept="image/*" id="avisoFoto" style="display:none">
+    </div>
+    <label id="lblTitulo">Título</label>
+    <input id="fTitulo" placeholder="Ej: iPhone 13 128GB impecable">
+    <label>Categoría</label>
+    <select id="fCat"></select>
+    <div class="two">
+      <div><label>Departamento</label><select id="fDepto"></select></div>
+      <div><label>Ciudad / barrio</label><input id="fCiudad" placeholder="Ej: Pocitos"></div>
+    </div>
+    <div id="grpPrecio">
+      <label>Precio</label>
+      <div class="precio">
+        <div class="moneda"><button class="mon on" data-m="UYU" onclick="App.moneda(this)">$ UYU</button><button class="mon" data-m="USD" onclick="App.moneda(this)">U$S</button></div>
+        <input id="fPrecio" type="number" inputmode="numeric" placeholder="0">
+      </div>
+    </div>
+    <label id="lblDesc">Descripción</label>
+    <textarea id="fDesc" rows="4" placeholder="Contá los detalles: estado, antigüedad, motivo de venta…"></textarea>
+    <label>¿Cuántos días querés que circule? <span class="lim" id="diasLim"></span></label>
+    <select id="fDias"></select>
+    <label>Teléfono / WhatsApp</label>
+    <input id="fTel" type="tel" inputmode="numeric" placeholder="09X XXX XXX">
+    <button class="pub" onclick="App.publicar()">PUBLICAR AVISO</button>
+    <div class="note" id="pubNote">Plan gratis: 1 publicación por día · el aviso circula hasta 3 días.</div>
+  </div>
+</section>
+
+<!-- MIS AVISOS -->
+<section id="v-mis" class="view">
+  <header class="top sub"><b>Mis avisos</b></header>
+  <div id="misBody"></div>
+</section>
+
+<!-- NOTIFICACIONES -->
+<section id="v-notis" class="view">
+  <header class="top sub"><button class="back" onclick="App.nav('explorar')">‹</button><b>Notificaciones</b></header>
+  <div id="notisBody"></div>
+</section>
+
+<!-- PERFIL -->
+<section id="v-perfil" class="view">
+  <header class="top sub"><button class="back" onclick="App.nav('explorar')">‹</button><b>Mi perfil</b></header>
+  <div class="prof">
+    <div class="avwrap">
+      <div class="avphoto" onclick="App.subirFoto()"><div class="avatar" id="avatarBig">?</div><span class="avcam">📷</span></div>
+      <div id="avName" class="avname">Tu perfil</div>
+      <div id="avPlan" class="avplan">Plan gratis</div>
+      <input type="file" accept="image/*" id="fotoInput" style="display:none">
+    </div>
+
+    <div class="pcard">
+      <div class="pct">DATOS PERSONALES</div>
+      <label>Nombre</label><input id="pNombre" placeholder="Tu nombre">
+      <label>Apellido</label><input id="pApellido" placeholder="Tu apellido">
+      <label>Número de teléfono</label><input id="pTel" type="tel" inputmode="numeric" placeholder="09X XXX XXX">
+      <label>Localidad</label>
+      <div class="two"><div><select id="pDepto"></select></div><div><input id="pCiudad" placeholder="Ciudad / barrio"></div></div>
+      <button class="pub" onclick="App.guardarPerfil()">GUARDAR PERFIL</button>
+    </div>
+
+    <div class="pcard">
+      <div class="pct">TU PLAN · <span id="planTxt" class="free">GRATIS</span></div>
+      <div id="planInfo" class="planinfo"></div>
+      <ul class="plan" id="planLista"></ul>
+      <button id="premBtn" class="prem" onclick="App.contactoPremium()">⭐ PASAR A PREMIUM</button>
+    </div>
+
+    <div class="pcard help" onclick="App.nav('ayuda')">
+      <div class="helprow"><span class="pi">❓</span><div><b>¿Cómo funciona la app?</b><small>guía de uso y ventajas de ser Premium</small></div><span class="chev">›</span></div>
+    </div>
+    <a class="pcard help" href="https://github.com/gcprogr34-lgtm/compra-venta-uruguay/raw/main/COMPRA_VENTA_URUGUAY.apk" style="text-decoration:none;color:inherit">
+      <div class="helprow"><span class="pi">📱</span><div><b>Descargar app para Android</b><small>si preferís tenerla instalada en el celular</small></div><span class="chev">›</span></div>
+    </a>
+
+    <div class="pcard">
+      <div class="pct">APARIENCIA</div>
+      <div class="arow"><div><b>Modo oscuro</b><small>ideal para la noche</small></div>
+        <label class="switch"><input type="checkbox" id="swDark" onchange="App.toggleDark(this.checked)"><span class="sl"></span></label></div>
+      <div class="arow col"><b>Color de la app</b>
+        <div class="sws">
+          <button class="sw" data-c="azul"    style="background:#2F82DC" onclick="App.setColor('azul')"></button>
+          <button class="sw" data-c="verde"   style="background:#1F9D6B" onclick="App.setColor('verde')"></button>
+          <button class="sw" data-c="violeta" style="background:#7A5AF0" onclick="App.setColor('violeta')"></button>
+        </div>
+      </div>
+    </div>
+    <button class="logout" onclick="App.logout()">Cerrar sesión</button>
+    <button class="delacc" onclick="App.abrirEliminar()">Eliminar mi cuenta</button>
+    <div class="foot">COMPRA.VENTA.URUGUAY<br><span class="dev">GC PROGR · desarrollador de la app</span></div>
+  </div>
+</section>
+
+<!-- MODAL ELIMINAR CUENTA -->
+<div id="elimOv" class="elimov" onclick="if(event.target===this)App.cerrarEliminar()">
+  <div class="elimbox">
+    <div class="elimh">⚠️ Eliminar tu cuenta</div>
+    <p class="elimtxt">Se borrarán <b>tu cuenta y todos tus avisos</b> de forma permanente. Esta acción <b>no se puede deshacer</b>.</p>
+    <label class="eliml">Confirmá con tu contraseña</label>
+    <input id="elimPass" type="password" placeholder="Tu contraseña" autocomplete="off">
+    <button class="elimdel" onclick="App.confirmarEliminar()">Eliminar definitivamente</button>
+    <button class="elimcancel" onclick="App.cerrarEliminar()">Cancelar</button>
+  </div>
+</div>
+
+<!-- AYUDA / GUÍA -->
+<section id="v-ayuda" class="view">
+  <header class="top sub"><button class="back" onclick="App.nav('perfil')">‹</button><b>Cómo funciona la app</b></header>
+  <div class="ayuda">
+    <div class="acard">
+      <div class="ah">🛍️ ¿Qué es COMPRA.VENTA.URUGUAY?</div>
+      <p>Es el lugar para <b>comprar y vender</b> en todo el país. Publicás lo que querés vender, o avisás lo que estás buscando, y la gente te contacta directo por WhatsApp. Sin intermediarios y sin comisiones.</p>
+    </div>
+
+    <div class="acard">
+      <div class="ah">🚀 Primeros pasos</div>
+      <ol class="pasos">
+        <li><b>Creá tu cuenta</b> con tu número de teléfono y una contraseña.</li>
+        <li>Completá tu <b>perfil</b>: nombre, localidad y una <b>foto</b> (tocá la foto de perfil).</li>
+        <li>Elegí el <b>color</b> de la app y el <b>modo oscuro</b> si querés, en tu perfil.</li>
+      </ol>
+    </div>
+
+    <div class="acard">
+      <div class="ah">🏷️ Publicar algo para vender</div>
+      <ol class="pasos">
+        <li>Tocá <b>Publicar</b> y dejá seleccionado <b>“Vendo algo”</b>.</li>
+        <li>Agregá <b>fotos</b>, título, categoría, localidad y precio.</li>
+        <li>Elegí <b>cuántos días</b> querés que circule el aviso.</li>
+        <li>Tocá <b>PUBLICAR</b>. ¡Listo! Ya aparece para todo el país.</li>
+      </ol>
+    </div>
+
+    <div class="acard">
+      <div class="ah">🔎 Publicar un “Busco”</div>
+      <p>¿Buscás algo puntual? En <b>Publicar</b> elegí <b>“Busco algo”</b> y escribí qué necesitás (ej: <i>“Busco pelota de fútbol”</i>). No lleva precio ni fotos. Quien lo tenga te escribe por WhatsApp para ofrecértelo.</p>
+    </div>
+
+    <div class="acard">
+      <div class="ah">💬 Contactar</div>
+      <p>En cada aviso tocás <b>“Contactar por WhatsApp”</b> y se abre el chat con la persona, con un mensaje ya escrito. Toda la negociación la hacen ustedes directamente.</p>
+    </div>
+
+    <div class="acard">
+      <div class="ah">🔔 Notificaciones</div>
+      <p>Te avisamos cuando alguien publica algo nuevo en <b>tu localidad</b>. Mirá la campanita arriba a la derecha.</p>
+    </div>
+
+    <div class="acard gold">
+      <div class="ah">⭐ Ventajas de ser Premium</div>
+      <ul class="ventajas">
+        <li><span>📤</span><div><b>Hasta 6 publicaciones por día</b> (en vez de 1)</div></li>
+        <li><span>📷</span><div><b>Hasta 6 fotos</b> por producto (en vez de 2)</div></li>
+        <li><span>⏳</span><div><b>Tus avisos circulan hasta 30 días</b> (en vez de 3)</div></li>
+        <li><span>🛡️</span><div><b>Insignia “Usuario Premium verificado”</b> — más confianza para que te compren</div></li>
+        <li><span>⭐</span><div><b>Destacá y subí tus avisos</b> al tope del listado cuando quieras</div></li>
+        <li><span>📊</span><div><b>Estadísticas</b> — mirá cuántas visitas y contactos tuvo cada aviso</div></li>
+        <li><span>🔔</span><div><b>Avisos ilimitados</b> de tu zona</div></li>
+      </ul>
+      <div class="precioprem">
+        <div class="pp-monto">$350 <span>UYU / mes</span></div>
+        <div class="pp-extra">Por planes más extensos, consultá al desarrollador</div>
+      </div>
+      <button class="prem" onclick="App.contactoPremium()">💬 QUIERO SER PREMIUM</button>
+      <div class="note">Te activamos el Premium con tu número de registro. El contacto es por WhatsApp.</div>
+    </div>
+
+    <div class="acard">
+      <div class="ah">🔐 Tu seguridad</div>
+      <p>Revisá siempre el producto antes de pagar y preferí lugares públicos para la entrega. Si ves un aviso sospechoso, tocá <b>“Reportar este aviso”</b> y lo revisamos.</p>
+    </div>
+    <div class="foot">COMPRA.VENTA.URUGUAY<br><span class="dev">GC PROGR · desarrollador de la app</span></div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav id="nav">
+  <button data-v="explorar" class="on" onclick="App.nav('explorar')"><span>🏠</span>Explorar</button>
+  <button data-v="publicar" onclick="App.nav('publicar')"><span class="pubicon">＋</span>Publicar</button>
+  <button data-v="mis" onclick="App.nav('mis')"><span>📋</span>Mis avisos</button>
+</nav>
+
+<div id="sheet" class="sheet"><div class="sheet-in"><div class="sheet-h"><b id="sheetTitle">Elegí</b><button onclick="App.closeSheet()">✕</button></div><div id="sheetList" class="sheet-list"></div></div></div>
+<!-- Modal Premium (al llegar al límite) -->
+<div id="premModal" class="premmodal">
+  <div class="pm-in">
+    <div class="pm-ico">⭐</div>
+    <div class="pm-t">Llegaste al límite gratis</div>
+    <div class="pm-s">En el plan gratis podés publicar <b>1 aviso por día</b>. Pasate a <b>Premium</b> y publicá sin límite, con más fotos, tus avisos destacados y el sello de <b>Vendedor verificado</b>.</div>
+    <button class="pm-wa" onclick="App.contactoPremium()">💬 Pedir Premium por WhatsApp</button>
+    <button class="pm-no" onclick="App.cerrarPrem()">Ahora no</button>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+/* COMPRA.VENTA.URUGUAY - conectado a Supabase */
+const App = (() => {
+  'use strict';
+  const URL_BASE = 'https://bfxljmrbcuoviybdakkb.supabase.co';
+  const KEY = 'sb_publishable_iOD_e5lxKklF_UxCAy27tA_GOlDOMT3';
+  const PLAY_STORE = false; /*BUILD_FLAG*/  // true = versión Play Store (sin venta de Premium adentro)
+  function applyPlayMode(){
+    if(!PLAY_STORE) return;
+    // "reader app": ocultar CTA de compra/contacto de Premium (la venta se maneja por fuera)
+    ['#premBtn','.precioprem','.pm-wa'].forEach(sel=>{ document.querySelectorAll(sel).forEach(el=>el.style.display='none'); });
+    document.querySelectorAll('.acard.gold .prem').forEach(el=>el.style.display='none');
+    const n=document.querySelector('.acard.gold .note'); if(n) n.textContent='El Premium se gestiona desde tu cuenta.';
+  }
+  const $ = id => document.getElementById(id);
+  const ls = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : (localStorage.setItem(k, v), v); } catch (e) { return null; } };
+
+  const DEPTOS = ['Todo el país','Montevideo','Canelones','Maldonado','Colonia','Salto','Paysandú','Rivera','Tacuarembó','Artigas','Rocha','Treinta y Tres','Cerro Largo','Durazno','Flores','Florida','Lavalleja','Río Negro','San José','Soriano'];
+  const CATS = [
+    { n:'Todo',e:'🛍️',g:'linear-gradient(135deg,#2F82DC,#1F63B4)' },
+    { n:'Vehículos',e:'🚗',g:'linear-gradient(135deg,#ef6a5a,#c0392b)' },
+    { n:'Inmuebles',e:'🏠',g:'linear-gradient(135deg,#3fb47a,#1f8a56)' },
+    { n:'Celulares',e:'📱',g:'linear-gradient(135deg,#8E7CF0,#5F4FC0)' },
+    { n:'Electrónica',e:'💻',g:'linear-gradient(135deg,#2bb5c9,#157f91)' },
+    { n:'Hogar',e:'🛋️',g:'linear-gradient(135deg,#f0a93f,#c47d16)' },
+    { n:'Ropa',e:'👕',g:'linear-gradient(135deg,#ec6fae,#c0398a)' },
+    { n:'Herramientas',e:'🔧',g:'linear-gradient(135deg,#6b7a8d,#45505f)' },
+    { n:'Animales',e:'🐾',g:'linear-gradient(135deg,#d6a24e,#a9792b)' },
+    { n:'Empleos',e:'💼',g:'linear-gradient(135deg,#4a90d9,#2a6bb0)' },
+    { n:'Servicios',e:'🛠️',g:'linear-gradient(135deg,#59b06a,#2f8a46)' },
+    { n:'Agro',e:'🌾',g:'linear-gradient(135deg,#c2a93f,#8f7a16)' },
+    { n:'Deportes',e:'⚽',g:'linear-gradient(135deg,#3aa0a8,#1d7a82)' },
+    { n:'Bebés',e:'🍼',g:'linear-gradient(135deg,#f08aa6,#cf5c78)' },
+    { n:'Otros',e:'📦',g:'linear-gradient(135deg,#8793a6,#5b6678)' }
+  ];
+  const catOf = n => CATS.find(c => c.n === n) || CATS[CATS.length - 1];
+
+  let AVISOS = [], filtroCat = 'Todo', filtroDepto = 'Todo el país', busca = '', mon = 'UYU', buscaT = null;
+  const fmt = (p, m) => (p == null ? 'Consultar' : (m === 'USD' ? 'U$S ' : '$ ') + Number(p).toLocaleString('es-UY'));
+  function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2800); }
+  function timeAgo(iso){ try{ const s=(Date.now()-new Date(iso).getTime())/1000; if(s<3600)return 'hace '+Math.max(1,Math.floor(s/60))+' min'; if(s<86400)return 'hace '+Math.floor(s/3600)+' h'; const d=Math.floor(s/86400); return 'hace '+d+(d===1?' día':' días'); }catch(e){ return ''; } }
+  function sesion(){ try{ return JSON.parse(ls('cvu_sesion')||'null'); }catch(e){ return null; } }
+  function setSesion(s){ ls('cvu_sesion', JSON.stringify(s)); }
+  function ownerToken(){ const s=sesion(); return s?s.token:''; }
+  function guardarSesion(u){ setSesion(u); ls('cvu_perfil', JSON.stringify({nombre:u.nombre,apellido:u.apellido,tel:u.telefono,depto:u.departamento,ciudad:u.ciudad})); }
+  let WSP='59894942188';
+
+  /* -------- red (Supabase) -------- */
+  let cbSeq=0; const cbs={};
+  window.__cvCb=(id,s,b)=>{ const c=cbs[id]; delete cbs[id]; if(c)c(s,b); };
+  function api(fn,args){
+    return new Promise((resolve,reject)=>{
+      const url=URL_BASE+'/rest/v1/rpc/'+fn, headers={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'}, body=JSON.stringify(args||{});
+      const done=(s,t)=>{ if(!s)return reject(new Error('Sin conexión')); let j; try{j=JSON.parse(t)}catch{j=null} if(s<200||s>=300)return reject(new Error((j&&j.message)||('HTTP '+s))); resolve(j); };
+      if(window.Android&&window.Android.httpPost){ const id=String(++cbSeq); cbs[id]=done; try{ window.Android.httpPost(url,JSON.stringify(headers),body,id); }catch(e){ reject(new Error('Sin conexión')); } }
+      else if(typeof fetch==='function'){ fetch(url,{method:'POST',headers,body}).then(r=>r.text().then(t=>done(r.status,t))).catch(()=>reject(new Error('Sin conexión'))); }
+      else reject(new Error('Sin conexión'));
+    });
+  }
+
+  /* -------- tema -------- */
+  function theme(){ try { return JSON.parse(ls('cvu_theme')||'{}'); } catch(e){ return {}; } }
+  function applyTheme(){ const t=theme(), h=document.documentElement; h.setAttribute('data-theme',t.color||'azul'); h.setAttribute('data-dark',t.dark?'1':'0');
+    if($('swDark')) $('swDark').checked=!!t.dark; document.querySelectorAll('.sw').forEach(s=>s.classList.toggle('on',s.dataset.c===(t.color||'azul'))); }
+  function setColor(c){ const t=theme(); t.color=c; ls('cvu_theme',JSON.stringify(t)); applyTheme(); }
+  function toggleDark(v){ const t=theme(); t.dark=v; ls('cvu_theme',JSON.stringify(t)); applyTheme(); }
+
+  /* -------- perfil -------- */
+  function perfil(){ try { return JSON.parse(ls('cvu_perfil')||'{}'); } catch(e){ return {}; } }
+  function renderPerfil(){
+    const p=perfil();
+    $('pNombre').value=p.nombre||''; $('pApellido').value=p.apellido||''; $('pTel').value=p.tel||'';
+    $('pCiudad').value=p.ciudad||''; $('pDepto').value=p.depto||'Montevideo';
+    $('avName').textContent=(p.nombre||p.apellido)?((p.nombre||'')+' '+(p.apellido||'')).trim():'Tu perfil';
+    const s=sesion(); updatePlanUI(s); setAvatar();
+    if(s){ api('cv_yo',{p_token:s.token}).then(u=>{ const ns=Object.assign({},s,u); setSesion(ns); updatePlanUI(ns); setAvatar(); }).catch(()=>{}); }
+  }
+  function setAvatar(){
+    const s=sesion(), p=perfil(); const foto=s&&s.foto;
+    const ini=((p.nombre||'').charAt(0)+(p.apellido||'').charAt(0)).toUpperCase()||'👤';
+    [['avatarBig',true],['avBtn',false]].forEach(([id])=>{ const el=$(id); if(!el)return;
+      if(foto){ el.style.backgroundImage="url('"+foto+"')"; el.classList.add('hasimg'); el.textContent=''; }
+      else { el.style.backgroundImage=''; el.classList.remove('hasimg'); el.textContent=ini; } });
+  }
+  function subirFoto(){ if(!sesion()){ toast('Ingresá para poner tu foto'); return; } $('fotoInput').click(); }
+  function comprimir(file,max,q){ return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>{ const img=new Image(); img.onload=()=>{ let w=img.width,h=img.height; if(w>h&&w>max){h=Math.round(h*max/w);w=max;} else if(h>max){w=Math.round(w*max/h);h=max;} const c=document.createElement('canvas'); c.width=w;c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); res(c.toDataURL('image/jpeg',q)); }; img.onerror=rej; img.src=fr.result; }; fr.onerror=rej; fr.readAsDataURL(file); }); }
+  async function procesarFoto(file){
+    if(!sesion()){ return; } toast('Subiendo foto…');
+    try{
+      const dataUrl=await comprimir(file,512,0.82);
+      const blob=await (await fetch(dataUrl)).blob();
+      const path='perfiles/'+ownerToken()+'_'+Date.now()+'.jpg';
+      const up=await fetch(URL_BASE+'/storage/v1/object/avisos/'+path,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'image/jpeg','x-upsert':'true'},body:blob});
+      if(!up.ok) throw new Error('subida '+up.status);
+      const url=URL_BASE+'/storage/v1/object/public/avisos/'+path;
+      await api('cv_set_foto',{p_token:ownerToken(),p_foto:url});
+      const s=sesion(); s.foto=url; setSesion(s); setAvatar(); toast('✓ Foto actualizada');
+    }catch(e){ toast('No se pudo subir la foto'); }
+  }
+  const PLAN_FREE=[
+    ['📤','1 publicación por día','subí un aviso nuevo cada día'],
+    ['📷','2 fotos por producto','mostrá tu producto desde dos ángulos'],
+    ['🔔','Hasta 12 avisos por día','recibí novedades de tu zona'],
+    ['⏳','Tus avisos circulan hasta 3 días','después podés volver a publicarlos']
+  ];
+  const PLAN_PREM=[
+    ['📤','Hasta 6 publicaciones por día','publicá mucho más que en el plan gratis'],
+    ['📷','Hasta 6 fotos por producto','mostrá cada detalle de lo que vendés'],
+    ['⏳','Tus avisos circulan hasta 30 días','elegís vos cuántos días, hasta 30'],
+    ['🛡️','Insignia Usuario Premium verificado','más confianza para que te compren'],
+    ['⭐','Destacar y subir tus avisos','ponelos arriba del listado cuando quieras'],
+    ['📊','Estadísticas de tus avisos','mirá cuántas visitas y contactos tuviste'],
+    ['🔔','Avisos ilimitados de tu zona','enterate de todo lo que se publica cerca']
+  ];
+  function updatePlanUI(s){
+    const prem=s&&s.es_premium;
+    if($('planTxt')){ $('planTxt').textContent=prem?'PREMIUM':'GRATIS'; $('planTxt').className=prem?'gold2':'free'; }
+    if($('avPlan')){ $('avPlan').innerHTML=prem?'🛡️ Usuario Premium verificado':(s?'Plan gratis':'Entrá para publicar'); $('avPlan').className='avplan'+(prem?' prem':''); }
+    if($('planInfo')) $('planInfo').textContent=prem&&s.premium_hasta?('Activo · vence '+new Date(s.premium_hasta).toLocaleDateString('es-UY')):'';
+    if($('planLista')){ const items=prem?PLAN_PREM:PLAN_FREE;
+      $('planLista').innerHTML=items.map(it=>`<li><span class="pi">${it[0]}</span><div><b>${it[1]}</b><small>${it[2]}</small></div></li>`).join(''); }
+    if($('premBtn')){ if(PLAY_STORE){ $('premBtn').style.display='none'; } else if(prem){ $('premBtn').textContent='🛡️ Ya sos Premium'; $('premBtn').style.opacity='.6'; $('premBtn').style.display='none'; } else { $('premBtn').textContent='⭐ PASAR A PREMIUM'; $('premBtn').style.opacity='1'; $('premBtn').style.display=''; } }
+  }
+  function guardarPerfil(){
+    const p={ nombre:$('pNombre').value.trim(), apellido:$('pApellido').value.trim(), tel:$('pTel').value.trim(), depto:$('pDepto').value, ciudad:$('pCiudad').value.trim() };
+    ls('cvu_perfil',JSON.stringify(p)); renderPerfil(); toast('✓ Perfil guardado');
+  }
+
+  function renderCats(){ $('cats').innerHTML=CATS.map(c=>`<button class="cat ${c.n===filtroCat?'on':''}" onclick="App.cat('${c.n}')"><span class="e" style="background:${c.g}">${c.e}</span>${c.n}</button>`).join(''); }
+
+  /* -------- avisos (servidor) -------- */
+  async function loadAvisos(){
+    $('lista').innerHTML='<div class="loading">Cargando avisos…</div>';
+    try{
+      const data=await api('cv_listar',{ p_depto:filtroDepto==='Todo el país'?'':filtroDepto, p_categoria:filtroCat==='Todo'?'':filtroCat, p_buscar:busca||'', p_limit:50, p_offset:0 });
+      AVISOS=Array.isArray(data)?data:[]; ls('cvu_cache',JSON.stringify(AVISOS)); offline(false); renderLista();
+    }catch(e){
+      try{ AVISOS=JSON.parse(ls('cvu_cache')||'[]'); }catch(x){ AVISOS=[]; }
+      offline(true); renderLista();
+    }
+  }
+  function offline(on){ const b=$('offbar'); if(b) b.style.display=on?'block':'none'; }
+  function renderLista(){
+    $('listCount').textContent=AVISOS.length+(AVISOS.length===1?' aviso':' avisos');
+    $('listTitle').textContent=busca?'Resultados':(filtroCat==='Todo'?'Avisos recientes':filtroCat);
+    if(!AVISOS.length){ $('lista').innerHTML='<div class="empty">No hay avisos'+(busca||filtroCat!=='Todo'||filtroDepto!=='Todo el país'?' con ese filtro':' todavía')+'.<br>'+(busca||filtroCat!=='Todo'?'Probá con otra búsqueda o categoría.':'¡Publicá el primero con el botón +!')+'</div>'; return; }
+    $('lista').innerHTML=AVISOS.map(cardHTML).join('');
+  }
+  function thumb(a){ if(a.tipo==='busco'){ return `style="background:linear-gradient(135deg,#f0a93f,#c47d16)"`; } if(a.fotos&&a.fotos.length){ return `style="background-image:url('${a.fotos[0]}');background-size:cover;background-position:center"`; } return `style="background:${catOf(a.categoria).g}"`; }
+  function cardHTML(a){ const c=catOf(a.categoria), busco=a.tipo==='busco', emo=busco?'🔎':((a.fotos&&a.fotos.length)?'':c.e);
+    const pr=busco?'<span class="buscotag">🔎 BUSCA ESTO</span>':`<div class="pr">${fmt(a.precio,a.moneda)}</div>`;
+    return `<div class="ad" onclick="App.ver('${a.id}')"><div class="thumb" ${thumb(a)}>${emo}${busco?'<span class="destac busco">🔎 BUSCO</span>':(a.destacado?'<span class="destac">★ DESTACADO</span>':'')}${a.vendedor_premium?'<span class="verif" title="Usuario Premium verificado">🛡️</span>':''}</div><div class="b">${pr}<div class="ti">${esc(a.titulo)}</div><div class="lo">📍 ${esc(a.ciudad||a.departamento)} · ${timeAgo(a.creado)}</div></div></div>`;
+  }
+  const esc=s=>(s||'').replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+
+  function ver(id){ const a=AVISOS.find(x=>String(x.id)===String(id)); if(!a)return; const c=catOf(a.categoria); const busco=a.tipo==='busco';
+    const fotos=(!busco&&a.fotos&&a.fotos.length)?a.fotos:[];
+    const hero=fotos.length
+      ? `<div class="herogal">${fotos.map(f=>`<div class="hslide" style="background-image:url('${f}')"></div>`).join('')}</div>${fotos.length>1?`<div class="hcount">📷 ${fotos.length} fotos · deslizá ›</div>`:''}`
+      : `<div class="hero" style="background:${busco?'linear-gradient(135deg,#f0a93f,#c47d16)':c.g}">${busco?'🔎':c.e}</div>`;
+    const tel=(a.telefono||'').replace(/[^0-9]/g,'');
+    const precioLn=busco?'<span class="buscobig">🔎 BUSCA ESTE PRODUCTO</span>':`<div class="pr">${fmt(a.precio,a.moneda)}</div>`;
+    const vn=(a.vendedor_nombre||'').trim();
+    const vfotoStyle=a.vendedor_foto?`style="background-image:url('${a.vendedor_foto}');background-size:cover;background-position:center"`:'';
+    const vini=vn?esc(vn[0].toUpperCase()):'👤';
+    const vendedorHTML=vn?`<div class="vendedor"><div class="vfoto" ${vfotoStyle}>${a.vendedor_foto?'':vini}</div><div class="vinfo"><small>Publicado por</small><b>${esc(vn)}${a.vendedor_premium?' <span class="vverif">🛡️ verificado</span>':''}</b></div></div>`:'';
+    $('detBody').innerHTML=`${hero}
+      <div class="det">${precioLn}<h1>${esc(a.titulo)}</h1>
+      <div class="meta"><span class="tag">${busco?'🔎 Búsqueda':c.e+' '+esc(a.categoria)}</span><span class="tag">📍 ${esc(a.ciudad?a.ciudad+', ':'')}${esc(a.departamento)}</span><span class="tag">🕒 ${timeAgo(a.creado)}</span><span class="tag">👁️ ${a.vistas||0}</span></div>
+      ${vendedorHTML}
+      <div class="sec">${busco?'DETALLES':'DESCRIPCIÓN'}</div><p class="desc">${esc(a.descripcion)||'Sin descripción.'}</p>
+      <button class="reportar" onclick="App.reportar('${a.id}')">⚑ Reportar este aviso</button></div>
+      ${tel?`<button class="wa" onclick="App.wsp('${tel}','${esc(a.titulo).replace(/'/g,'')}','${busco?'busco':'venta'}','${a.id}')">💬 Contactar por WhatsApp</button>`:''}`;
+    show('detalle'); api('cv_ver',{p_id:id}).catch(()=>{});
+  }
+  function volver(){ nav('explorar'); }
+  function wsp(tel,titulo,tipo,id){ if(id) api('cv_contacto',{p_id:id}).catch(()=>{}); const n='598'+tel.replace(/^0+/,''); const msg=(tipo==='busco')?('Hola, vi que estás buscando "'+titulo+'" en COMPRA.VENTA.URUGUAY. Yo lo tengo, ¿te interesa?'):('Hola, vi tu aviso "'+titulo+'" en COMPRA.VENTA.URUGUAY. ¿Sigue disponible?'); location.href='https://wa.me/'+n+'?text='+encodeURIComponent(msg); }
+  async function reportar(id){ if(!confirm('¿Reportar este aviso como sospechoso o inapropiado?'))return; try{ await api('cv_reportar',{p_id:id,p_motivo:'Reportado desde la app'}); toast('✓ Gracias, lo revisaremos.'); }catch(e){ toast('No se pudo reportar: '+e.message); } }
+
+  async function renderMis(){
+    $('misBody').innerHTML='<div class="loading">Cargando…</div>';
+    try{
+      const data=await api('cv_mis',{p_token:ownerToken()});
+      const mis=Array.isArray(data)?data:[];
+      if(!mis.length){ $('misBody').innerHTML='<div class="empty">Todavía no publicaste nada.<br>Tocá el botón <b>Publicar</b> para tu primer aviso.</div>'; return; }
+      const prem=sesion()&&sesion().es_premium;
+      $('misBody').innerHTML=mis.map(a=>{ const c=catOf(a.categoria), venc=a.estado==='vendido', pau=a.estado==='pausado';
+        const emo=(a.fotos&&a.fotos.length)?'':c.e, th=(a.fotos&&a.fotos.length)?`style="background-image:url('${a.fotos[0]}');background-size:cover;background-position:center"`:`style="background:${c.g}"`;
+        const premActs=(prem&&!venc)?`<button class="gold" onclick="App.mDestacar('${a.id}')">${a.destacado?'⭐ Destacado':'⭐ Destacar'}</button><button class="gold" onclick="App.mSubir('${a.id}')">⬆️ Subir</button>`:'';
+        const acts= venc
+          ? `<button onclick="App.mEstado('${a.id}','activo')">Reactivar</button><button class="del" onclick="App.mBorrar('${a.id}')">Borrar</button>`
+          : `<button onclick="App.mEstado('${a.id}','${pau?'activo':'pausado'}')">${pau?'Activar':'Pausar'}</button><button onclick="App.mEstado('${a.id}','vendido')">Vendido</button><button onclick="App.mRenovar('${a.id}')">Renovar</button>${premActs}<button class="del" onclick="App.mBorrar('${a.id}')">Borrar</button>`;
+        const stats=`<div class="mstats">👁️ <b>${a.vistas||0}</b> visitas · 💬 <b>${a.contactos||0}</b> contactos</div>`;
+        return `<div class="mis"><div class="mt" ${th}>${a.tipo==='busco'?'🔎':emo}${a.destacado?'<span class="misdestac">★</span>':''}</div><div class="mb"><div class="mpr">${a.tipo==='busco'?'🔎 Búsqueda':fmt(a.precio,a.moneda)}</div><div class="mti">${esc(a.titulo)}</div><span class="mst st-${a.estado}">${a.estado.toUpperCase()}</span> <span class="muted" style="font-size:11px">· ${timeAgo(a.creado)}</span>${stats}<div class="macts">${acts}</div></div></div>`;
+      }).join('');
+    }catch(e){ $('misBody').innerHTML='<div class="empty">No se pudieron cargar tus avisos.<br>Revisá tu conexión y reintentá.</div>'; }
+  }
+  async function mEstado(id,st){ try{ await api('cv_estado',{p_token:ownerToken(),p_id:id,p_estado:st}); toast(st==='vendido'?'Marcado como vendido':st==='pausado'?'Aviso pausado':'Aviso activado'); renderMis(); }catch(e){ toast('Error: '+e.message); } }
+  async function mRenovar(id){ try{ await api('cv_renovar',{p_token:ownerToken(),p_id:id}); toast('✓ Renovado 30 días'); renderMis(); }catch(e){ toast('Error: '+e.message); } }
+  async function mBorrar(id){ if(!confirm('¿Borrar este aviso? No se puede deshacer.'))return; try{ await api('cv_borrar',{p_token:ownerToken(),p_id:id}); toast('Aviso borrado'); renderMis(); }catch(e){ toast('Error: '+e.message); } }
+  async function mDestacar(id){ try{ await api('cv_destacar',{p_token:ownerToken(),p_id:id,p_dias:7}); toast('⭐ ¡Aviso destacado por 7 días!'); renderMis(); }catch(e){ toast(e.message==='SOLO_PREMIUM'?'Destacar es una ventaja Premium':'Error: '+e.message); } }
+  async function mSubir(id){ try{ await api('cv_subir',{p_token:ownerToken(),p_id:id}); toast('⬆️ ¡Aviso subido al tope del listado!'); renderMis(); }catch(e){ toast(e.message==='YA_SUBIDO'?'Ya subiste este aviso hoy. Probá de nuevo mañana.':e.message==='SOLO_PREMIUM'?'Subir avisos es una ventaja Premium':'Error: '+e.message); } }
+
+  function fillForm(){
+    $('fCat').innerHTML=CATS.filter(c=>c.n!=='Todo').map(c=>`<option>${c.n}</option>`).join('');
+    const deps=DEPTOS.filter(d=>d!=='Todo el país');
+    $('fDepto').innerHTML=deps.map(d=>`<option>${d}</option>`).join('');
+    $('pDepto').innerHTML=deps.map(d=>`<option>${d}</option>`).join('');
+    if($('rDepto')) $('rDepto').innerHTML=deps.map(d=>`<option>${d}</option>`).join('');
+
+  }
+  let fotosAviso=[], tipoAviso='venta';
+  function maxFotos(){ const s=sesion(); return (s&&s.es_premium)?6:2; }
+  function maxDias(){ const s=sesion(); return (s&&s.es_premium)?30:3; }
+  function setTipo(t){
+    tipoAviso=(t==='busco')?'busco':'venta'; const busco=tipoAviso==='busco';
+    $('tipoVenta').classList.toggle('on',!busco); $('tipoBusco').classList.toggle('on',busco);
+    $('grpFotos').style.display=busco?'none':''; $('grpPrecio').style.display=busco?'none':'';
+    $('lblTitulo').textContent=busco?'¿Qué estás buscando?':'Título';
+    $('fTitulo').placeholder=busco?'Ej: Busco pelota de fútbol N5':'Ej: iPhone 13 128GB impecable';
+    $('lblDesc').textContent=busco?'Detalles (opcional)':'Descripción';
+    $('fDesc').placeholder=busco?'Contá qué necesitás, en qué estado, hasta cuánto pagás…':'Contá los detalles: estado, antigüedad, motivo de venta…';
+    document.querySelector('#v-publicar .pub').textContent=busco?'PUBLICAR BÚSQUEDA':'PUBLICAR AVISO';
+  }
+  function fillDias(){
+    const s=sesion(), prem=s&&s.es_premium;
+    const opts=prem?[7,15,30]:[1,2,3];
+    $('fDias').innerHTML=opts.map((d,i)=>`<option value="${d}"${i===opts.length-1?' selected':''}>${d} día${d===1?'':'s'}</option>`).join('');
+    if($('diasLim')) $('diasLim').textContent=prem?'(hasta 30, Premium)':'(hasta 3 en el plan gratis)';
+  }
+  function renderFotosTiles(){
+    const mx=maxFotos();
+    if($('fotosLim')) $('fotosLim').textContent=(sesion()&&sesion().es_premium)?'(hasta 6, Premium)':'(hasta 2 en el plan gratis)';
+    let h=fotosAviso.map((u,i)=>`<div class="foto added" style="background-image:url('${u}')"><span class="rm" onclick="event.stopPropagation();App.quitarFoto(${i})">×</span></div>`).join('');
+    if(fotosAviso.length<mx) h+=`<div class="foto add" onclick="App.agregarFoto()"><span>＋</span><small>Agregar</small></div>`;
+    $('fotosCont').innerHTML=h;
+  }
+  function agregarFoto(){ if(!sesion()){ toast('Ingresá para publicar con fotos'); nav('auth'); return; } if(fotosAviso.length>=maxFotos()){ toast('Llegaste al máximo de fotos'); return; } $('avisoFoto').click(); }
+  function quitarFoto(i){ fotosAviso.splice(i,1); renderFotosTiles(); }
+  async function procesarFotoAviso(file){
+    if(fotosAviso.length>=maxFotos()) return;
+    toast('Subiendo foto…');
+    try{
+      const dataUrl=await comprimir(file,1000,0.8);
+      const blob=await (await fetch(dataUrl)).blob();
+      const path='avisos/'+ownerToken()+'_'+Date.now()+'_'+Math.floor(Math.random()*999)+'.jpg';
+      const up=await fetch(URL_BASE+'/storage/v1/object/avisos/'+path,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'image/jpeg','x-upsert':'true'},body:blob});
+      if(!up.ok) throw new Error('subida');
+      fotosAviso.push(URL_BASE+'/storage/v1/object/public/avisos/'+path); renderFotosTiles(); toast('✓ Foto agregada');
+    }catch(e){ toast('No se pudo subir la foto'); }
+  }
+  function prepPublicar(){ const p=perfil(); if(p.tel&&!$('fTel').value) $('fTel').value=p.tel; if(p.depto) $('fDepto').value=p.depto; if(p.ciudad&&!$('fCiudad').value) $('fCiudad').value=p.ciudad; fotosAviso=[]; renderFotosTiles(); fillDias(); setTipo('venta');
+    const prem=sesion()&&sesion().es_premium; if($('pubNote')) $('pubNote').textContent=prem?'Premium: hasta 6 publicaciones por día · elegís hasta 30 días de circulación.':'Plan gratis: 1 publicación por día · el aviso circula hasta 3 días.'; }
+  async function publicar(){
+    if(!sesion()){ toast('Registrate o ingresá para publicar'); nav('auth'); return; }
+    const busco=tipoAviso==='busco';
+    const titulo=$('fTitulo').value.trim(); if(!titulo){ toast(busco?'Escribí qué estás buscando':'Escribí un título para tu aviso'); return; }
+    const tel=($('fTel').value.trim()||perfil().tel||'').trim(); if(!tel){ toast('Poné un teléfono de contacto'); return; }
+    const dias=parseInt($('fDias').value,10)||maxDias();
+    const btn=document.querySelector('#v-publicar .pub'); const old=btn.textContent; btn.textContent='Publicando…'; btn.disabled=true;
+    try{
+      await api('cv_publicar',{ p_token:ownerToken(), p_titulo:titulo, p_descripcion:$('fDesc').value.trim(), p_precio:(busco||!$('fPrecio').value)?null:Number($('fPrecio').value), p_moneda:mon, p_categoria:$('fCat').value, p_departamento:$('fDepto').value, p_ciudad:$('fCiudad').value.trim(), p_telefono:tel, p_fotos:busco?[]:fotosAviso, p_tipo:tipoAviso, p_dias:dias });
+      toast(busco?'✓ ¡Búsqueda publicada!':'✓ ¡Aviso publicado!'); $('fTitulo').value=''; $('fDesc').value=''; $('fPrecio').value=''; fotosAviso=[]; renderFotosTiles();
+      filtroCat='Todo'; filtroDepto='Todo el país'; busca=''; $('q').value=''; $('deptoTxt').textContent='Todo el país'; renderCats();
+      nav('explorar'); loadAvisos();
+    }catch(e){
+      if(e.message==='LIMITE_DIARIO'){ mostrarPremium(); }
+      else if(e.message==='NO_SESION'){ toast('Tu sesión expiró, ingresá de nuevo'); logout(); }
+      else toast('No se pudo publicar: '+e.message);
+    }
+    finally{ btn.textContent=old; btn.disabled=false; }
+  }
+
+  function show(v){ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+    document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+    $('nav').style.display=(v==='auth')?'none':'flex'; window.scrollTo(0,0); }
+  function nav(v){ show(v); if(v==='explorar')loadAvisos(); else if(v==='mis')renderMis(); else if(v==='perfil')renderPerfil(); else if(v==='notis')renderNotis(); else if(v==='publicar')prepPublicar(); }
+
+  let NOTIS=[];
+  async function checkNotis(){
+    const s=sesion(); if(!s||!s.departamento){ $('notisDot').style.display='none'; return; }
+    try{
+      const data=await api('cv_listar',{p_depto:s.departamento,p_categoria:'',p_buscar:'',p_limit:15,p_offset:0});
+      const seen=parseInt(ls('cvu_notis_seen')||'0',10);
+      let nuevos=(Array.isArray(data)?data:[]).filter(a=> a.telefono!==s.telefono && new Date(a.creado).getTime()>seen );
+      if(!s.es_premium) nuevos=nuevos.slice(0,12);
+      NOTIS=nuevos; $('notisDot').style.display=NOTIS.length?'block':'none';
+    }catch(e){}
+  }
+  function renderNotis(){
+    const s=sesion();
+    const zona=s&&s.departamento?esc(s.departamento):'tu zona';
+    $('notisBody').innerHTML='<div class="notibanner">🔔 Avisos nuevos en <b>'+zona+'</b>'+((s&&!s.es_premium)?' · plan gratis: hasta 12 por día':'')+'</div>'+
+      (NOTIS.length? NOTIS.map(a=>{ const c=catOf(a.categoria), emo=(a.fotos&&a.fotos.length)?'':c.e, th=(a.fotos&&a.fotos.length)?`style="background-image:url('${a.fotos[0]}');background-size:cover;background-position:center"`:`style="background:${c.g}"`;
+        return `<div class="noti" onclick="App.verNoti('${a.id}')"><div class="nic" ${th}>${emo}</div><div><div class="nt">${esc(a.titulo)}</div><div class="nd">${fmt(a.precio,a.moneda)} · ${esc(a.ciudad||a.departamento)} · ${timeAgo(a.creado)}</div></div></div>`;
+      }).join('') : '<div class="empty">No hay avisos nuevos en tu zona por ahora.<br>Te avisamos cuando alguien publique cerca tuyo.</div>');
+    ls('cvu_notis_seen', String(Date.now())); $('notisDot').style.display='none';
+  }
+  function verNoti(id){ const a=NOTIS.find(x=>String(x.id)===String(id)); if(a){ if(!AVISOS.find(x=>String(x.id)===String(id))) AVISOS.push(a); ver(id); } }
+
+  /* -------- bandera -------- */
+  function flagSVG(){ const CE='#4A86C8'; let s='';
+    for(let i=0;i<9;i++){ s+=`<rect x="0" y="${i*20}" width="270" height="20" fill="${i%2?CE:'#fff'}"/>`; }
+    s+='<rect x="0" y="0" width="100" height="100" fill="#fff"/>'; let rays='';
+    for(let i=0;i<16;i++){ const a=i*Math.PI/8,x1=50+Math.cos(a)*17,y1=50+Math.sin(a)*17,x2=50+Math.cos(a)*27,y2=50+Math.sin(a)*27; rays+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#F2A900" stroke-width="2.6" stroke-linecap="round"/>`; }
+    s+=rays+'<circle cx="50" cy="50" r="16" fill="#F6B40A" stroke="#D99100" stroke-width="1.5"/><circle cx="44" cy="47" r="2" fill="#B8720A"/><circle cx="56" cy="47" r="2" fill="#B8720A"/><path d="M43 55 q7 6 14 0" fill="none" stroke="#B8720A" stroke-width="2" stroke-linecap="round"/>';
+    return `<svg viewBox="0 0 270 180" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+  }
+
+  /* -------- sesión / auth -------- */
+  function entrar(){ nav('explorar'); saludar(); checkNotis(); syncNombreNativo(); }
+  function syncNombreNativo(){ try{ const s=sesion(); const n=s?((s.nombre||'').trim().split(' ')[0]):''; if(window.Android&&Android.setNombre) Android.setNombre(n); }catch(e){} }
+  function saludar(){ const s=sesion(); if(!s)return; const n=(s.nombre||'').trim().split(' ')[0]; if(n) setTimeout(()=>toast('👋 ¡Bienvenido, '+n+'!'),400); }
+  function authTab(t){ $('tabIn').classList.toggle('on',t==='in'); $('tabReg').classList.toggle('on',t==='reg'); $('paneIn').style.display=t==='in'?'':'none'; $('paneReg').style.display=t==='reg'?'':'none'; }
+  async function ingresar(){
+    const tel=$('inTel').value.trim(), pass=$('inPass').value;
+    if(!tel||!pass){ toast('Completá teléfono y contraseña'); return; }
+    const b=$('paneIn').querySelector('.auth-btn'); const old=b.textContent; b.textContent='Ingresando…'; b.disabled=true;
+    try{ const u=await api('cv_login',{p_tel:tel,p_pass:pass}); guardarSesion(u); renderPerfil(); entrar(); }
+    catch(e){ toast(e.message==='LOGIN'?'Teléfono o contraseña incorrectos':'Error: '+e.message); }
+    finally{ b.textContent=old; b.disabled=false; }
+  }
+  async function crearCuenta(){
+    const tel=$('rTel').value.trim();
+    if(!$('rNom').value.trim()||!tel||!$('rPass').value){ toast('Completá nombre, teléfono y contraseña'); return; }
+    const b=$('paneReg').querySelector('.auth-btn'); const old=b.textContent; b.textContent='Creando…'; b.disabled=true;
+    try{ const u=await api('cv_registrar',{p_tel:tel,p_pass:$('rPass').value,p_nombre:$('rNom').value.trim(),p_apellido:$('rApe').value.trim(),p_depto:$('rDepto').value,p_ciudad:$('rCiu').value.trim()});
+      guardarSesion(u); renderPerfil(); toast('✓ ¡Cuenta creada!'); entrar(); }
+    catch(e){ const m=e.message; toast(m==='TEL_EXISTE'?'Ese teléfono ya está registrado. Probá "Ingresar".':m==='PASS_CORTA'?'La contraseña debe tener al menos 4 caracteres':m==='TEL_INVALIDO'?'El teléfono no es válido':'Error: '+m); }
+    finally{ b.textContent=old; b.disabled=false; }
+  }
+  function mirar(){ nav('explorar'); }
+  function logout(){ try{localStorage.removeItem('cvu_sesion');localStorage.removeItem('cvu_perfil');}catch(e){} authTab('in'); show('auth'); }
+  function abrirEliminar(){ if($('elimPass'))$('elimPass').value=''; if($('elimOv'))$('elimOv').classList.add('on'); }
+  function cerrarEliminar(){ if($('elimOv'))$('elimOv').classList.remove('on'); }
+  async function confirmarEliminar(){
+    const pass=$('elimPass').value; if(!pass){ toast('Escribí tu contraseña para confirmar'); return; }
+    const btn=document.querySelector('#elimOv .elimdel'); const old=btn.textContent; btn.textContent='Eliminando…'; btn.disabled=true;
+    try{
+      await api('cv_borrar_cuenta',{ p_token:ownerToken(), p_pass:pass });
+      cerrarEliminar(); toast('Tu cuenta fue eliminada'); logout();
+    }catch(e){ toast(e.message==='PASS'?'Contraseña incorrecta':'No se pudo eliminar: '+e.message); }
+    finally{ btn.textContent=old; btn.disabled=false; }
+  }
+  function contactoPremium(){ const s=sesion(); const msg='Hola, quiero el Premium de COMPRA.VENTA.URUGUAY. Mi usuario es '+(s?s.telefono:'(mi número)')+'.'; location.href='https://wa.me/'+WSP+'?text='+encodeURIComponent(msg); }
+  function mostrarPremium(){ $('premModal').classList.add('on'); }
+  function cerrarPrem(){ $('premModal').classList.remove('on'); }
+
+  function splash(){ $('spFlag').innerHTML=flagSVG(); const sp=$('splash');
+    setTimeout(()=>{ sp.classList.add('out'); setTimeout(()=>{ sp.style.display='none'; applyPlayMode(); if(sesion())entrar(); else show('auth'); },480); },2500); }
+
+  function cat(n){ filtroCat=n; renderCats(); loadAvisos(); }
+  function buscar(){ busca=$('q').value; clearTimeout(buscaT); buscaT=setTimeout(loadAvisos,450); }
+  function pickDepto(){ $('sheetTitle').textContent='Elegí departamento';
+    $('sheetList').innerHTML=DEPTOS.map(d=>`<button class="${d===filtroDepto?'sel':''}" onclick="App.setDepto('${d.replace(/'/g,"\\'")}')">${d==='Todo el país'?'🇺🇾 ':'📍 '}${d}</button>`).join('');
+    $('sheet').classList.add('on'); }
+  function setDepto(d){ filtroDepto=d; $('deptoTxt').textContent=d; closeSheet(); loadAvisos(); }
+  function closeSheet(){ $('sheet').classList.remove('on'); }
+  function moneda(btn){ document.querySelectorAll('.mon').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); mon=btn.dataset.m; }
+  function demoFoto(){ toast('Las fotos se activan en la próxima versión 📷'); }
+
+  window.cvBack=function(){ const sheet=$('sheet'); if(sheet.classList.contains('on')){ closeSheet(); return true; }
+    const det=$('v-detalle'); if(det.classList.contains('on')){ nav('explorar'); return true; }
+    const ex=$('v-explorar'); if(!ex.classList.contains('on') && !$('v-auth').classList.contains('on')){ nav('explorar'); return true; } return false; };
+
+  renderCats(); fillForm(); applyTheme(); renderPerfil();
+  if($('rDepto')) $('rDepto').innerHTML=DEPTOS.filter(d=>d!=='Todo el país').map(d=>`<option>${d}</option>`).join('');
+  if($('fotoInput')) $('fotoInput').addEventListener('change', e=>{ const f=e.target.files&&e.target.files[0]; if(f) procesarFoto(f); e.target.value=''; });
+  if($('avisoFoto')) $('avisoFoto').addEventListener('change', e=>{ const f=e.target.files&&e.target.files[0]; if(f) procesarFotoAviso(f); e.target.value=''; });
+  api('cv_info',{}).then(i=>{ if(i&&i.wsp) WSP=i.wsp; }).catch(()=>{});
+  splash();
+  return { nav, cat, buscar, ver, volver, pickDepto, setDepto, closeSheet, moneda, demoFoto, publicar, toast, setColor, toggleDark, guardarPerfil, authTab, ingresar, crearCuenta, mirar, logout, wsp, reportar, mEstado, mRenovar, mBorrar, contactoPremium, cerrarPrem, subirFoto, verNoti, agregarFoto, quitarFoto, setTipo, mDestacar, mSubir, abrirEliminar, cerrarEliminar, confirmarEliminar };
+})();
+
+</script>
+</body>
+</html>
